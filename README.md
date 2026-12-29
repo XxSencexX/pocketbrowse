@@ -23,7 +23,7 @@ The app defaults to the Flipper USART at 115200 baud. The bridge uses `Serial` a
 
 1. Open `esp32_bridge/pocketbrowse_bridge.ino` in Arduino IDE or PlatformIO.
 2. Install the Espressif Arduino core for ESP32 and set the board to your ESP32-S2 model.
-3. Put your Wi-Fi network name and password in the `WIFI_SSID` and `WIFI_PASSWORD` compile-time settings. Keep those values local; do not commit them.
+3. Copy `secrets.h.example` to `secrets.h` and set your Wi-Fi network name and password there. `secrets.h` is ignored by Git, so credentials stay out of commits.
 4. Flash the sketch, connect UART TX/RX crossed plus ground, and reboot both devices.
 
 ## Use
