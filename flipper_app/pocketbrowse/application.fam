@@ -1,0 +1,9 @@
+App(
+    appid="pocketbrowse",
+    name="PocketBrowse",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="pocketbrowse_app",
+    stack_size=3 * 1024,
+    fap_version="0.1",
+    fap_category="Tools",
+)
