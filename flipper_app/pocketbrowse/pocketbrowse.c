@@ -67,8 +67,9 @@ static bool browser_input(InputEvent* event, void* context) {
     return false;
 }
 
-static void url_result(void* context, char* text) {
+static void url_result(void* context) {
     PocketBrowse* app = context;
+    const char* text = app->input;
     if(text && strncmp(text, "http://", 7) == 0 && strlen(text) < sizeof(app->url)) {
         strlcpy(app->url, text, sizeof(app->url));
         app->page_length = 0;
