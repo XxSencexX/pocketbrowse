@@ -1,0 +1,8 @@
+# Local ESP32 Wi-Fi credentials
+esp32_bridge/secrets.h
+
+# Build output
+*.fap
+*.elf
+*.map
+build/
