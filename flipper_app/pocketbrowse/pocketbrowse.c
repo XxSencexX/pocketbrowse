@@ -4,6 +4,7 @@
 #include <gui/view.h>
 #include <gui/view_dispatcher.h>
 #include <gui/modules/text_input.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define VIEW_BROWSER 0
@@ -24,6 +25,15 @@ typedef struct {
     bool receiving;
 } PocketBrowse;
 
+static size_t page_line_count(const PocketBrowse* app) {
+    size_t lines = 0;
+    for(size_t i = 0; i < app->page_length; i++) {
+        if(app->page[i] == '\n') lines++;
+    }
+    if(app->page_length && app->page[app->page_length - 1] != '\n') lines++;
+    return lines;
+}
+
 static void browser_draw(Canvas* canvas, void* context) {
     PocketBrowse* app = context;
     canvas_clear(canvas);
@@ -32,7 +42,11 @@ static void browser_draw(Canvas* canvas, void* context) {
     canvas_draw_line(canvas, 0, 12, 127, 12);
 
     char line[22];
-    size_t pos = app->scroll;
+    size_t pos = 0;
+    for(size_t line = 0; line < app->scroll && pos < app->page_length; line++) {
+        while(pos < app->page_length && app->page[pos] != '\n') pos++;
+        if(pos < app->page_length) pos++;
+    }
     for(uint8_t row = 0; row < 5; row++) {
         size_t out = 0;
         while(pos < app->page_length && app->page[pos] != '\n' && out < sizeof(line) - 1) {
@@ -61,7 +75,7 @@ static bool browser_input(InputEvent* event, void* context) {
         return true;
     }
     if(event->key == InputKeyDown) {
-        if(app->scroll + 1 < app->page_length) app->scroll++;
+        if(app->scroll + 5 < page_line_count(app)) app->scroll++;
         return true;
     }
     return false;
