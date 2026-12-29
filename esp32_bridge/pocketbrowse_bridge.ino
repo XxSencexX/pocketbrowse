@@ -1,14 +1,7 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include <WiFiClient.h>
-
-// Keep real credentials in an untracked local config header in your own copy.
-#ifndef WIFI_SSID
-#define WIFI_SSID "CHANGE_ME"
-#endif
-#ifndef WIFI_PASSWORD
-#define WIFI_PASSWORD "CHANGE_ME"
-#endif
+#include "secrets.h"
 
 static constexpr size_t URL_LIMIT = 192;
 static constexpr size_t BODY_LIMIT = 8192;
